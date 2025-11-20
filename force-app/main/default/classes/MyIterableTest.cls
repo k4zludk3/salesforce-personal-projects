@@ -2,9 +2,9 @@
 private class MyIterableTest {
 
     @isTest
-    static void testFromTrailheadChallenge() {
-        List<String> testList = new List<String>{'Hello', 'World'};
-        MyIterable mi = new MyIterable(testList);
+    static void testIterableForLoop() {
+        List<String> strings = new List<String>{'Hello', 'World'};
+        MyIterable mi = new MyIterable(strings);
 
         for(String s : mi) {
             System.debug(s);
