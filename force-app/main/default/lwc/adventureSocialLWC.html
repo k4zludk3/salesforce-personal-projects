@@ -1,0 +1,60 @@
+<template>
+    <lightning-card title="Adventure Social Media Posts" icon-name="utility:socialshare">
+        <div class="slds-p-around_small">
+            <lightning-button
+                variant="brand"
+                label="Generate Social Media Post"
+                title="Generate Social Media Post"
+                onclick={handleGeneratePosts}
+                class="slds-m-bottom_small"
+            ></lightning-button>
+
+            <template if:true={showSpinner}>
+                <div class="slds-is-relative slds-m-vertical_medium">
+                    <lightning-spinner alternative-text="Generating posts..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    Error: {error.message}
+                </div>
+            </template>
+
+            <template if:false={showSpinner}>
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                        <lightning-textarea
+                            label="LinkedIn Post"
+                            value={linkedinPost}
+                            readonly
+                            rows="10"
+                            class="post-textarea"
+                        >
+                        </lightning-textarea>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                        <lightning-textarea
+                            label="Twitter Post"
+                            value={twitterPost}
+                            readonly
+                            rows="10"
+                            class="post-textarea"
+                        >
+                        </lightning-textarea>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_small">
+                        <lightning-textarea
+                            label="Slack Post"
+                            value={slackPost}
+                            readonly
+                            rows="10"
+                            class="post-textarea"
+                        >
+                        </lightning-textarea>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

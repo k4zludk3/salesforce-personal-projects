@@ -1,0 +1,7 @@
+.post-textarea {
+    height: 100%;
+}
+
+.post-textarea textarea {
+    resize: none;
+}

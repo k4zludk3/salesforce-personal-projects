@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>ojvre0GWcWG9n51zjuEiReamVByQCECqNxrJrLs697E=_1</activeVersionIdentifier>
+    <description>This template is used to generate social media posts that promote an adventure activity for Twitter, LinkedIn and Slack</description>
+    <developerName>Adventure_Promotion</developerName>
+    <masterLabel>Adventure Promotion</masterLabel>
+    <templateVersions>
+        <content> You&apos;re the community manager for Adventure Cloud (Go Adventure), which offers Adventure activities.
+ Create social media posts for Twitter, LinkedIn &amp; Slack describing the experience.
+
+ Formatting rules you must follow:
+ &quot;&quot;&quot;
+ &gt; Use clear, concise, and straightforward language using the active voice and strictly avoiding the use of filler words and phrases and redundant language.
+ &gt; Make sure the response is valid JSON.
+ &gt; The Twitter post should include emojis, and have less than 280 characters
+ &gt; The LinkedIn post should include emojis, bullets, and have between 1500 and 2000 characters
+ &gt; Both the Twitter and the LinkedIn posts can have Unicode formatting. Use symbols from Unicode’s Mathematical Alphanumeric Symbols block liberally to produce facsimiles of bold, italics, line separation, and other formatting. Examples for a sample sentence:
+
+ italics sans: 𝘛𝘩𝘦 𝘘𝘶𝘪𝘤𝘬 𝘉𝘳𝘰𝘸𝘯 𝘍𝘰𝘹 𝘑𝘶𝘮𝘱𝘦𝘥 𝘖𝘷𝘦𝘳 𝘵𝘩𝘦 𝘭𝘢𝘻𝘺 𝘥𝘰𝘨.
+ bold sans: 𝗧𝗵𝗲 𝗤𝘂𝗶𝗰𝗸 𝗕𝗿𝗼𝘄𝗻 𝗙𝗼𝘅 𝗝𝘂𝗺𝗽𝗲𝗱 𝗢𝘃𝗲𝗿 𝘁𝗵𝗲 𝗹𝗮𝘇𝘆 𝗱𝗼𝗴.
+ bold italic sans: 𝙏𝙝𝙚 𝙌𝙪𝙞𝙘𝙠 𝘽𝙧𝙤𝙬𝙣 𝙁𝙤𝙭 𝙅𝙪𝙢𝙥𝙚𝙙 𝙊𝙫𝙚𝙧 𝙩𝙝𝙚 𝙡𝙖𝙯𝙮 𝙙𝙤𝙜.
+ italics serif: 𝑇ℎ𝑒 𝑄𝑢𝑖𝑐𝑘 𝐵𝑟𝑜𝑤𝑛 𝐹𝑜𝑥 𝐽𝑢𝑚𝑝𝑒𝑑 𝑂𝑣𝑒𝑟 𝑡ℎ𝑒 𝑙𝑎𝑧𝑦 𝑑𝑜𝑔.
+
+ &quot;&quot;&quot;
+
+ Instructions regarding the content to generate:
+ &quot;&quot;&quot;
+ For each post:
+ - Add a title including the name of the adventure, {!$Input:Adventure_Activity.Name}
+ - Add a section including the activity characteristics, such as:
+ + Description: {!$Input:Adventure_Activity.Description__c}
+ + Difficulty Level: {!$Input:Adventure_Activity.Difficulty_Level__c}
+ + Duration: {!$Input:Adventure_Activity.Duration_in_Minutes__c}
+ - Finally mention the price {!$Input:Adventure_Activity.Starting_Price__c} and say spots are limited.
+
+ The final response should have the next format:
+ {
+ &quot;twitter&quot;: [here goes the twitter post],
+ &quot;linkedin&quot;: [here goes the linkedin post],
+ &quot;slack&quot;: [here goes the slack post]
+ }
+ &quot;&quot;&quot;
+
+ Now generate the social media posts.
+</content>
+        <inputs>
+            <apiName>Adventure_Activity</apiName>
+            <definition>SOBJECT://Adventure_Master__c</definition>
+            <masterLabel>Adventure Activity</masterLabel>
+            <referenceName>Input:Adventure_Activity</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>ojvre0GWcWG9n51zjuEiReamVByQCECqNxrJrLs697E=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
